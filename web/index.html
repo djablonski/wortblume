@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <script type="module" src="script.js"></script>
+        <link href="https://unpkg.com/tailwindcss@^1.0/dist/tailwind.min.css" rel="stylesheet"/>
+        <link href="style.css" rel="stylesheet"/>
+        <title>Wortblume</title>
+    </head>
+    <body>
+        <div id="app" class="form center">
+            <form class="register-form">
+                <input type="text" placeholder="Benutzername" v-model="app.username" required />
+                <input type="password" placeholder="Passwort" v-model="app.passwort" required />
+                <input type="password" placeholder="Passwort wiederholen" v-model="app.passwordRepeat" required />
+                <button type="submit" v-on:click="app.login">Registrieren</button>
+                <p class="message">Bereits registriert? <a href="#">Anmelden</a></p>
+            </form>
+            <form class="login-form" v-scope>
+                <input type="text" placeholder="Benutzername" v-model="app.username" required />
+                <input type="password" placeholder="Passwort" v-model="app.password" required />
+                <button v-on:click="app.login">Anmelden</button>
+                <p class="message">Noch nicht registriert? <a href="#">Konto erstellen</a></p>
+            </form>
+        </div>
+    </body>
+</html>
